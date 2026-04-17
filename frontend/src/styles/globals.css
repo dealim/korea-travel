@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-from: #1a1a2e;
+    --bg-via: #16213e;
+    --bg-to: #0f3460;
+    --accent: #e94560;
+    --accent-hover: #c62a47;
+  }
+
+  body {
+    @apply min-h-screen text-white;
+    background: linear-gradient(135deg, var(--bg-from) 0%, var(--bg-via) 50%, var(--bg-to) 100%);
+    font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  }
+}
+
+@layer utilities {
+  .card-flip {
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    20%       { transform: rotate(-3deg); }
+    40%       { transform: rotate(3deg); }
+    60%       { transform: rotate(-2deg); }
+    80%       { transform: rotate(2deg); }
+  }
+
+  .shaking { animation: shake 0.4s ease; }
+}
